@@ -87,8 +87,8 @@ All CLI commands require a token with `CLIENT_ADMIN` scope. If you hit a 403, yo
 Install using any method from the [Install](#install) section above, then:
 
 ```bash
-# Authenticate
-extole auth login --token YOUR_TOKEN
+# Authenticate (opens your browser to sign in)
+extole auth login
 
 # Verify it works
 extole whoami
@@ -103,13 +103,15 @@ For help on any command: `extole --help`, `extole <command> --help`
 
 ## Getting a Token
 
-Log in to [my.extole.com](https://my.extole.com), navigate to **Settings → API Access**, and create or copy an API token. The token needs `CLIENT_ADMIN` scope.
+`extole auth login` signs you in through Extole's identity provider in your browser — no manual token generation needed. See [Auth](#auth) below.
 
-Contact your Extole account team if you do not have access to API settings.
+To use a bearer token instead (for scripting or CI), log in to [my.extole.com](https://my.extole.com), navigate to **Settings → API Access**, and create or copy an API token. The token needs `CLIENT_ADMIN` scope. Contact your Extole account team if you do not have access to API settings.
 
 ## Auth
 
 ```
+extole auth login                                             # sign in via your browser (default)
+extole auth login --account acme                              # sign in directly to a known account by short name
 extole auth login --token TOKEN                               # save token (account name derived from client)
 extole auth login --token TOKEN --account acme --set-default  # save token, set as default
 extole auth login --token TOKEN --account staging             # save additional account
@@ -120,6 +122,8 @@ extole auth token                                             # print raw token 
 extole auth token --account acme                              # print raw token for a named account
 extole auth logout --account acme                             # remove account
 ```
+
+`extole auth login` opens your browser to sign in through Extole's identity provider, and (unless `--account` already names the client) Extole's own account picker lets you choose which client to act as — useful for an identity with access to more than one. Pass `--token` instead to save a bearer token directly, without opening a browser.
 
 `auth token` prints the raw token to stdout (credential warning on stderr):
 

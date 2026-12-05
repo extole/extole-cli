@@ -61,3 +61,4 @@ export function resolveToken(options) {
 
 export const API_BASE = 'https://api.extole.io';
 export const AUTH_BASE = 'https://api.extole.com';
+export const IDP_BASE = 'https://idp.extole.com';
