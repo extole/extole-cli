@@ -3,7 +3,7 @@
   "version": "0.7.21",
   "description": "Extole developer CLI",
   "bin": {
-    "extole": "./bin/extole.js"
+    "extole": "bin/extole.js"
   },
   "scripts": {
     "start": "node bin/extole.js",
