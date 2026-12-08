@@ -70,4 +70,4 @@ jobs:
           fi
 
       - name: Publish package
-        run: npm publish --access public --provenance
+        run: npm publish --access public --provenance --loglevel verbose
