@@ -16,6 +16,8 @@ function callbackPage({ success, heading, detail, account }) {
 <head>
 <meta charset="utf-8">
 <title>Extole CLI</title>
+<link rel="icon" type="image/png" href="https://idp.extole.com/favicon.png" />
+<link rel="icon" type="image/ico" href="https://idp.extole.com/favicon.ico" />
 <style>
 html, body { margin: 0; padding: 0; width: 100%; min-height: 100%; }
 body {
